@@ -18,6 +18,7 @@ struct Tank
 };
 <<<<<<< HEAD
 =======
+
 struct Rainfall
 {
     int buildingsId;
