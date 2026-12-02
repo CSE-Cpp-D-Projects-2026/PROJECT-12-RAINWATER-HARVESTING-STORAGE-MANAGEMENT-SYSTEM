@@ -2,6 +2,7 @@
 #include<vector>
 #include<string>
 #include<fstream>
+#include<cctype>
 using namespace std;
 struct Building
 {
@@ -16,9 +17,6 @@ struct Tank
   double capacity;
   double currentLevel;
 };
-<<<<<<< HEAD
-=======
-
 struct Rainfall
 {
     int buildingsId;
@@ -32,7 +30,6 @@ struct Usage
     string purpose;
     double litersUsed;
 };
->>>>>>> 86e293c (Code Updated)
 bool isDuplicateTank (const vector<Tank>& tanks,int id)
 {
     for(const Tank& t:tanks)
@@ -44,20 +41,17 @@ bool isDuplicateTank (const vector<Tank>& tanks,int id)
     }
     return false;
 }
-<<<<<<< HEAD
-saveBuildings{
-    void saveBuildings(const vector<Building>& buildings)
+bool isDuplicateBuilding(const vector<Building>& buildings,int id)
+{
+    for(const Building& b:buildings)
     {
-       ifstream inFile("buildings.txt");
-       if(!inFile)
-       {
-           cout<<"No saved file founded.";
-           return;
-       }
-       building.clear();
-       while(id)
+        if(b.id==id)
+        {
+            return true;
+        }
     }
-=======
+    return false;
+}
 void saveBuildings(const vector<Building>& buildings)
 {
     ofstream outFile("buildings.txt");
@@ -124,7 +118,7 @@ void loadTanks(vector<Tank>& tanks)
     ifstream inFile("tanks.txt");
     if(!inFile)
     {
-        cout<<"No saved tank file is found.";
+        cout<<"No saved tank file is found.\n";
         return;
     }
     tanks.clear();
@@ -150,7 +144,7 @@ void loadTanks(vector<Tank>& tanks)
         tanks.push_back(t);
     }
     inFile.close();
-    cout<<"Tank loaded successfully.";
+    cout<<"Tank loaded successfully.\n";
 }
 void saveRainfalls(const vector<Rainfall>& rainfalls)
 {
@@ -162,17 +156,17 @@ void saveRainfalls(const vector<Rainfall>& rainfalls)
     }
     for(const auto& r: rainfalls)
     {
-        outFile<<r.buildingsIdId<<","<<r.tankId<<","<<r.date<<","<<r.rainfallMm<<"\n";
+        outFile<<r.buildingsId<<","<<r.tankId<<","<<r.date<<","<<r.rainfallMm<<"\n";
     }
     outFile.close();
-    cout<<"File saved successfully.";
+    cout<<"File saved successfully.\n";
 }
 void loadRainfalls(vector<Rainfall>& rainfalls)
 {
     ifstream inFile("rainfalls.txt");
     if(!inFile)
     {
-        cout<<"No saved rainfall file is found.";
+        cout<<"No saved rainfall file is found.\n";
         return;
     }
     rainfalls.clear();
@@ -198,7 +192,7 @@ void loadRainfalls(vector<Rainfall>& rainfalls)
         rainfalls.push_back(r);
     }
     inFile.close();
-    cout<<"Rainfall loaded successfully.";
+    cout<<"Rainfall loaded successfully.\n";
 }
 void saveUsages(const vector<Usage>& usages)
 {
@@ -213,14 +207,14 @@ void saveUsages(const vector<Usage>& usages)
         outFile<<u.tankId<<","<<u.purpose<<","<<u.litersUsed<<"\n";
     }
     outFile.close();
-    cout<<"File saved successfully.";
+    cout<<"File saved successfully.\n";
 }
 void loadUsages(vector<Usage>& usages)
 {
     ifstream inFile("usages.txt");
     if(!inFile)
     {
-        cout<<"No saved usage file is found.";
+        cout<<"No saved usage file is found.\n";
         return;
     }
     usages.clear();
@@ -244,18 +238,11 @@ void loadUsages(vector<Usage>& usages)
         usages.push_back(u);
     }
     inFile.close();
-    cout<<"Usage loaded successfully.";
->>>>>>> 86e293c (Code Updated)
+    cout<<"Usage loaded successfully.\n";
 }
 int main()
 {
     vector<Building>buildings;
-<<<<<<< HEAD
-    vector<Tank>tanks;
-    int choice;
-    do{
-        cout<<"\n\n1.Add Building \n2.Display Buildings \n3.Search Buildings \n4.Add Tank \n5.Display Tanks \n6.Exit";
-=======
     loadBuildings(buildings);
     vector<Tank>tanks;
     loadTanks(tanks);
@@ -265,10 +252,16 @@ int main()
     loadUsages(usages);
     int choice;
     do{
-        cout<<"\n\n1.Add Building \n2.Display Buildings \n3.Search Buildings \n4.Add Tank \n5.Display Tanks \n6.Record Water Usage \n7.Record Rainfall \n8.Modify Building \n9.Exit";
->>>>>>> 86e293c (Code Updated)
+        cout<<"\n\n1.Add Building \n2.Display Buildings \n3.Search Buildings \n4.Add Tank \n5.Display Tanks \n6.Record Water Usage \n7.Record Rainfall \n8.Modify Building \n9.Search Tank \n10.Modify Tank \n11.Summary Report \n12.Exit";
         cout<<"\nEnter your choice:";
         cin>>choice;
+        if(cin.fail())
+        {
+            cin.clear();
+            cin.ignore(1000,'\n');
+            cout<<"Invalid input.\n";
+            continue;
+        }
         if(choice==1)
         {
             cout<<"\nAdd Building is selected."<<endl;
@@ -276,18 +269,15 @@ int main()
             int newBuilding_id;
             cout<<"New Building ID:";
             cin>>newBuilding_id;
-            bool duplicate=false;
-            for(size_t i=0;i<buildings.size();i++)
+            if(newBuilding_id<=0)
             {
-                if(buildings[i].id==newBuilding_id)
-                {
-                    duplicate=true;
-                    break;
-                }
+                cout<<"Building ID must be positive.\n";
+                continue;
             }
-            if(duplicate)
+            if(isDuplicateBuilding(buildings, newBuilding_id))
             {
-                cout<<"It is a duplicate.";
+                cout<<"Building ID is duplicate.\n";
+                continue;
             }
             else
             {
@@ -340,12 +330,13 @@ int main()
         {
             cout<<"\nSearch Buildings is selected.";
             int SearchId;
-<<<<<<< HEAD
-            cout<<"Enter search id:";
-=======
             cout<<"\nEnter search id:";
->>>>>>> 86e293c (Code Updated)
             cin>>SearchId;
+            if(SearchId<=0)
+            {
+                cout<<"Building ID must be positive.\n";
+                continue;
+            }
             bool found=false;
             for(size_t i=0;i<buildings.size();i++)
             {
@@ -360,7 +351,7 @@ int main()
             }
             if(!found)
             {
-                cout<<"Building is not founded.";
+                cout<<"Building is not found.";
             }
         }
         else if(choice==4)
@@ -369,6 +360,11 @@ int main()
             int newTank_id;
             cout<<"\nNew Tank ID:";
             cin>>newTank_id;
+            if(newTank_id<=0)
+            {
+                cout<<"Tank ID must be positive.\n";
+                continue;
+            }
             if(isDuplicateTank(tanks,newTank_id))
             {
                 cout<<"Tank ID is duplicate.";
@@ -435,17 +431,15 @@ int main()
         }
         else if(choice==6)
         {
-<<<<<<< HEAD
-            cout<<"Exit is selected."<<endl;
-            cout<<"Program exits.";
-        }
-        else
-            cout<<"Invalid Choice."<<endl;
-    }while(choice!=6);
-=======
+            cout<<"\nRecord Water Usage is selected.";
             int tankId;
             cout<<"ID of Tank used:";
             cin>>tankId;
+            if(tankId<=0)
+            {
+                cout<<"Tank ID must be positive.\n";
+                continue;
+            }
             bool found=false;
             size_t tIndex=0;
             for(size_t i=0; i<tanks.size(); i++)
@@ -495,9 +489,15 @@ int main()
         }
         else if(choice==7)
         {
+            cout<<"\nRecord Rainfall is selected.";
             int bId;
             cout<<"Building ID:";
             cin>>bId;
+            if(bId<=0)
+            {
+                cout<<"Building ID must be positive.\n";
+                continue;
+            }
             bool buildingFound=false;
             size_t bIndex=0;
             for(size_t i=0; i<buildings.size(); i++)
@@ -517,6 +517,11 @@ int main()
             int tId;
             cout<<"Tank ID:";
             cin>>tId;
+            if(tId<=0)
+            {
+                cout<<"Tank ID must be positive.\n";
+                continue;
+            }
             bool tankFound=false;
             size_t tIndex=0;
             for(size_t i=0; i<tanks.size(); i++)
@@ -536,6 +541,36 @@ int main()
             string date;
             cout<<"Enter Date:";
             cin>>date;
+            bool validDate=true;
+            if(date.length()!=10 || date[4]!='-' || date[7]!='-')
+            {
+                cout<<"Invalid date.\n";
+                continue;
+            }
+            for(size_t i=0; i<date.length(); i++)
+            {
+                if(i==4 || i==7)
+                {
+                    continue;
+                }
+                if(!isdigit(static_cast<unsigned char>(date[i])))
+                {
+                    cout<<"Invalid Date.\n";
+                    validDate=false;
+                    break;
+                }
+            }
+            if(!validDate)
+            {
+                continue;
+            }
+            int month=stoi(date.substr(5,2));
+            int day=stoi(date.substr(8,2));
+            if(month<1 || month>12 || day<1 || day>31)
+            {
+                cout<<"Invalid month or day in date.\n";
+                continue;
+            }
             double rainMm;
             cout<<"Rain Fall in mm:";
             cin>>rainMm;
@@ -562,9 +597,15 @@ int main()
         }
         else if(choice==8)
         {
+            cout<<"\nModify Building is selected.";
             int targetId;
             cout<<"Building ID to Modify:";
             cin>>targetId;
+            if(targetId<=0)
+            {
+                cout<<"Building ID must be positive.\n";
+                continue;
+            }
             bool found=false;
             size_t bIndex=0;
             for(size_t i=0; i<buildings.size(); i++)
@@ -575,14 +616,197 @@ int main()
                     bIndex=i;
                     break;
                 }
-                if(!found)
+            }
+            if(!found)
+            {
+                cout<<"Building is not found.\n";
+                continue;
+            }
+            string newName;
+            cout<<"New Building Name:";
+            cin.ignore();
+            getline(cin,newName);
+            if(newName.empty())
+            {
+                cout<<"Name cannot be empty. Modification cancelled.\n";
+                continue;
+            }
+            double newArea;
+            cout<<"New Roof Area:";
+            cin>>newArea;
+            if(newArea<=0)
+            {
+                cout<<"Roof area must be greater than zero. Modification cancelled.\n";
+                continue;
+            }
+            buildings[bIndex].name=newName;
+            buildings[bIndex].roofArea=newArea;
+            cout<<"Buildings updated successfully.\n";
+        }
+        else if(choice==9)
+        {
+            cout<<"\nSearch Tank is selected.";
+            int searchId;
+            cout<<"Enter search id:";
+            cin>>searchId;
+            if(searchId<=0)
+            {
+                cout<<"Tank ID must be positive.";
+                continue;
+            }
+            bool found=false;
+            for(size_t i=0; i<tanks.size(); i++)
+            {
+                if(tanks[i].id==searchId)
                 {
-                    cout<<"Building is not found.\n";
-                    continue;
+                    cout<<"ID:"<<tanks[i].id<<endl;
+                    cout<<"Name:"<<tanks[i].name<<endl;
+                    cout<<"Capacity:"<<tanks[i].capacity<<endl;
+                    cout<<"Current Water Level:"<<tanks[i].currentLevel<<endl;
+                    found=true;
+                    break;
+                }
+            }
+            if(!found)
+            {
+                cout<<"Tank is not found.";
+            }
+        }
+        else if(choice==10)
+        {
+            cout<<"\nModify Tank is selected.";
+            int targetId;
+            cout<<"Enter Tank ID to modify:";
+            cin>>targetId;
+            if(targetId<=0)
+            {
+                cout<<"Tank ID must be positive.\n";
+                continue;
+            }
+            bool found=false;
+            size_t tIndex=0;
+            for(size_t i=0; i<tanks.size(); i++)
+            {
+                if(tanks[i].id==targetId)
+                {
+                    found=true;
+                    tIndex=i;
+                    break;
+                }
+            }
+            if(!found)
+            {
+                cout<<"Tank is not found.\n";
+                continue;
+            }
+            string newName;
+            cout<<"New Tank Name:";
+            cin.ignore();
+            getline(cin,newName);
+            if(newName.empty())
+            {
+                cout<<"Name cannot be empty. Modification cancelled.\n";
+                continue;
+            }
+            double newCapacity;
+            cout<<"New Tank Capacity:";
+            cin>>newCapacity;
+            if(newCapacity<=0)
+            {
+                cout<<"Capacity must be greater than zero. Modification cancelled.\n";
+                continue;
+            }
+            double newLevel;
+            cout<<"New Water Level:";
+            cin>>newLevel;
+            if(newLevel<0 || newLevel>newCapacity)
+            {
+                cout<<"Water limit does not exists. Modification cancelled.\n";
+                continue;
+            }
+            tanks[tIndex].name=newName;
+            tanks[tIndex].capacity=newCapacity;
+            tanks[tIndex].currentLevel=newLevel;
+            cout<<"Tanks updated successfully.\n";
+        }
+        else if(choice==11)
+        {
+            cout<<"Summary Report is selected.\n";
+            double totalCollected=0;
+            double totalOverflow=0;
+            for(const auto& r:rainfalls)
+            {
+                double roofArea=0;
+                bool bFound=false;
+                for(const auto& b:buildings)
+                {
+                    if(b.id==r.buildingsId)
+                    {
+                        roofArea=b.roofArea;
+                        bFound=true;
+                        break;
+                    }
+                }
+                double tankCap=0;
+                bool tFound=false;
+                for(const auto& t:tanks)
+                {
+                    if(t.id==r.tankId)
+                    {
+                        tankCap=t.capacity;
+                        tFound=true;
+                        break;
+                    }
+                }
+                if(bFound && tFound)
+                {
+                    double rawWater=roofArea*r.rainfallMm;
+                    if(rawWater>tankCap)
+                    {
+                        totalCollected+=tankCap;
+                        totalOverflow+=(rawWater-tankCap);
+                    }
+                    else
+                    {
+                        totalCollected+=rawWater;
+                    }
+                }
+            }
+            double totalUsed=0;
+            for(const auto& u:usages)
+            {
+                totalUsed+=u.litersUsed;
+            }
+            cout<<"\n-----SUMMARY REPORTS-----\n";
+            cout<<"Total Water Collected:"<<totalCollected<<" Liters\n";
+            cout<<"Total Water Used:"<<totalUsed<<" Liters\n";
+            cout<<"Total Overflow of Water:"<<totalOverflow<<" Liters\n";
+            cout<<"\n-----TANK STATUS AND MAINTENANCE-----\n";
+            if(tanks.empty())
+            {
+                cout<<"No tank available.\n";
+            }
+            else
+            {
+                for(const auto& t:tanks)
+                {
+                    cout<<"Tank:"<<t.name<<"(ID:"<<t.id<<") | Level:"<<t.currentLevel<<"/"<<t.capacity<<"Liters\n";
+                    if(t.currentLevel>=t.capacity)
+                    {
+                        cout<<"Maintenance: Tank full - check overflow / clean filter.\n";
+                    }
+                    else if(t.currentLevel<=0)
+                    {
+                        cout<<"Maintenance: Tank empty - inspect tank / outlet.\n";
+                    }
+                    else
+                    {
+                        cout<<"Maintenance: Normal operation.\n";
+                    }
                 }
             }
         }
-        else if(choice==9)
+        else if(choice==12)
         {
             cout<<"Exit is selected."<<endl;
             cout<<"Program exits.";
@@ -595,7 +819,6 @@ int main()
         {
             cout<<"Invalid Choice."<<endl;
         }
-    }while(choice!=9);
->>>>>>> 86e293c (Code Updated)
+    }while(choice!=12);
     return 0;
 }
